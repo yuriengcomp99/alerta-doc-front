@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_NOTIFICATION_API_URL: ${NEXT_PUBLIC_NOTIFICATION_API_URL}
+    image: alerta-doc-front:local
+    container_name: alerta-doc-front
+    env_file:
+      - .env.docker
+    ports:
+      - "3002:3002"
+    restart: unless-stopped
